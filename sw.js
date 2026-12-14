@@ -1,8 +1,8 @@
 const CACHE_NAME = 'trismosim-v1';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/manifest.json'
+  './',
+  './index.html',
+  './manifest.json'
 ];
 
 // Install event - cache resources
@@ -15,8 +15,8 @@ self.addEventListener('install', (event) => {
         return cache.addAll(urlsToCache).then(() => {
           // Try to cache icons, but don't fail if they're not available
           return cache.addAll([
-            '/icons/icon-192x192.png',
-            '/icons/icon-512x512.png'
+            './icons/icon-192x192.png',
+            './icons/icon-512x512.png'
           ]).catch(() => {
             console.log('Icons not cached, will be cached on first request');
           });
@@ -78,7 +78,7 @@ self.addEventListener('fetch', (event) => {
       })
       .catch(() => {
         // Return a custom offline page if available
-        return caches.match('/index.html');
+        return caches.match('./index.html');
       })
   );
 });
